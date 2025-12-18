@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Global styles for the Hyperverse Explorer. Here we set some
+ * sensible defaults and import Google variable fonts. Since
+ * external requests are restricted during build in this environment
+ * the @import below points to Google Fonts. When deploying on
+ * Netlify the fonts will be fetched at build time and included
+ * automatically. If network access becomes an issue you can
+ * download the fonts and place them in `public/fonts`.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Sora:wght@100..800&display=swap');
+
+html,
+body {
+  @apply bg-primary text-white scroll-smooth antialiased;
+}
+
+/* Custom utility for our animated background gradient */
+.bg-animated-gradient {
+  background-image: linear-gradient(270deg, theme('colors.secondary'), theme('colors.accent'), theme('colors.highlight'), theme('colors.secondary'));
+  background-size: 800% 800%;
+  animation: gradient 15s ease infinite;
+}
+
+/* Section base styles for full‑screen panels */
+.panel {
+  @apply min-h-screen flex flex-col justify-center items-center px-4 text-center;
+}

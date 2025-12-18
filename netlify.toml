@@ -1,0 +1,21 @@
+## Netlify configuration for Hyperverse Explorer
+#
+# When building the site on Netlify, the `build` command specified
+# here will run `npm run build`, which in turn calls `next build` and
+# `next export`. The output of the export is placed into the `out`
+# directory. Netlify will publish the contents of this folder as a
+# static site.
+
+[build]
+  command   = "npm run build"
+  publish   = "out"
+  node_version = "18"
+
+# Redirect any unmatched routes to the root. This mirrors the
+# behaviour of the original project which likely used client side
+# routing. Without this rule, navigating directly to nested routes
+# may result in a 404 on Netlify.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
